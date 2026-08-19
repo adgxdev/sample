@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   Meridian design system tokens
+   Dark is the default/brand-primary theme; light is a warm ivory variant.
+   Colors are stored as raw "R G B" triplets so Tailwind's <alpha-value>
+   syntax (rgb(var(--c-x) / 0.5)) works everywhere.
+   ========================================================================= */
+:root {
+  /* Surfaces — deep midnight navy (blue-black, never pure black) */
+  --c-base: 9 12 22;        /* #090C16 */
+  --c-surface: 15 20 33;    /* #0F1421 */
+  --c-elevated: 22 29 46;   /* #161D2E */
+  --c-overlay: 12 16 27;    /* #0C101B */
+
+  /* Text */
+  --c-ink: 244 247 251;     /* #F4F7FB */
+  --c-muted: 151 161 179;   /* #97A1B3 */
+  --c-faint: 104 114 133;   /* #687285 */
+
+  /* Lines */
+  --c-line: 255 255 255;         /* used with low alpha */
+  --c-line-strong: 148 163 184;  /* slate-400-ish, low alpha */
+
+  /* Brand — indigo → violet, with a teal used only in the aurora sweep */
+  --c-brand: 99 102 241;         /* indigo #6366F1 */
+  --c-brand-soft: 129 140 248;   /* #818CF8 */
+  --c-brand-violet: 167 85 247;  /* #A755F7 */
+  --c-brand-teal: 45 212 191;    /* #2DD4BF */
+
+  /* Financial semantics */
+  --c-gain: 52 211 153;     /* emerald #34D399 */
+  --c-loss: 251 113 133;    /* rose #FB7185 */
+  --c-pending: 245 179 66;  /* amber #F5B342 */
+  --c-info: 96 165 250;     /* blue #60A5FA */
+
+  --line-alpha: 0.08;
+  --line-alpha-strong: 0.16;
+  color-scheme: dark;
+}
+
+.light {
+  --c-base: 247 248 251;    /* #F7F8FB warm ivory-slate */
+  --c-surface: 255 255 255;
+  --c-elevated: 255 255 255;
+  --c-overlay: 255 255 255;
+
+  --c-ink: 17 24 39;        /* #111827 */
+  --c-muted: 82 93 112;
+  --c-faint: 130 140 158;
+
+  --c-line: 15 23 42;
+  --c-line-strong: 30 41 59;
+
+  --c-brand: 79 70 229;         /* indigo-600 for contrast on light */
+  --c-brand-soft: 99 102 241;
+  --c-brand-violet: 147 51 234;
+  --c-brand-teal: 13 148 136;
+
+  --c-gain: 5 150 105;      /* emerald-600 */
+  --c-loss: 225 29 72;      /* rose-600 */
+  --c-pending: 217 119 6;   /* amber-600 */
+  --c-info: 37 99 235;
+
+  --line-alpha: 0.10;
+  --line-alpha-strong: 0.18;
+  color-scheme: light;
+}
+
+* {
+  border-color: rgb(var(--c-line) / var(--line-alpha));
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--c-base));
+  color: rgb(var(--c-ink));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Financial figures render in mono for a precise, ledger-like feel. */
+.tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Utilities ---- */
+.text-aurora {
+  background: linear-gradient(
+    120deg,
+    rgb(var(--c-brand-teal)),
+    rgb(var(--c-brand)) 45%,
+    rgb(var(--c-brand-violet))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.border-hair {
+  border: 1px solid rgb(var(--c-line) / var(--line-alpha-strong));
+}
+
+.glass {
+  background: rgb(var(--c-surface) / 0.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.card {
+  background-color: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-line) / var(--line-alpha-strong));
+  border-radius: 1.125rem;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid rgb(var(--c-brand-soft));
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Section rhythm helper */
+.section {
+  padding-top: clamp(3.5rem, 8vw, 7rem);
+  padding-bottom: clamp(3.5rem, 8vw, 7rem);
+}
+
+/* Subtle background grid used sparingly per brief */
+.bg-grid {
+  background-image: linear-gradient(rgb(var(--c-line) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-line) / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgb(var(--c-elevated) / 0.6);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--c-line) / 0.08),
+    transparent
+  );
+  animation: shimmer 1.8s infinite;
+}
+
+/* Custom scrollbars for a premium feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-line-strong) / 0.25) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-line-strong) / 0.22);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-line-strong) / 0.4);
+  background-clip: padding-box;
+}
+
+/* Hide scrollbar utility (ticker, chip rows) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* SVG path draw helper */
+.draw-path {
+  stroke-dasharray: var(--len, 1000);
+  stroke-dashoffset: var(--len, 1000);
+}
+
+/* Respect reduced motion globally (PRD §55/§70) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bg-grid {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
